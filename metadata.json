@@ -1,0 +1,8 @@
+{
+  "name": "졸업작품 접수 및 심사 시스템",
+  "description": "국어국문학과 졸업학술작품 온라인 접수, 카피킬러 표절율 검증, 심사위원 서명 및 인쇄본 일괄 컴파일 다운로드 관리 플랫폼",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "SystemSettings": {
+      "title": "System Settings",
+      "description": "Stores system schedule phases for Submission, Evaluation, and Results Announcement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "phase1_start": { "type": "string", "format": "date-time" },
+        "phase1_end": { "type": "string", "format": "date-time" },
+        "phase2_start": { "type": "string", "format": "date-time" },
+        "phase2_end": { "type": "string", "format": "date-time" },
+        "phase3_start": { "type": "string", "format": "date-time" },
+        "phase3_end": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "phase1_start", "phase1_end", "phase2_start", "phase2_end", "phase3_start", "phase3_end"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User accounts including Students, Professors, and Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "professor", "admin"] },
+        "name": { "type": "string" },
+        "studentId": { "type": "string" },
+        "password": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "assignedGenre": { "type": "string", "enum": ["novel", "play", "criticism", "scenario", "poetry"] }
+      },
+      "required": ["id", "role", "name", "password"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Graduate work submission containing student work, plagiarism metadata, and professor evaluation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "genre": { "type": "string", "enum": ["novel", "play", "criticism", "scenario", "poetry"] },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "pubConsent": { "type": "boolean" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "poemsJson": { "type": "string", "description": "JSON string of 10 poems: {title, content, pubStatus}[]" },
+        "plagiarismRate": { "type": "number" },
+        "plagiarismFileName": { "type": "string" },
+        "plagiarismFileData": { "type": "string", "description": "Base64 encoded PDF file data or metadata" },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "evaluationStatus": { "type": "string", "enum": ["대기", "합격", "불합격"] },
+        "publicationStatus": { "type": "string", "enum": ["대기", "수록", "미수록"] },
+        "evaluatorId": { "type": "string" },
+        "evaluatedAt": { "type": "string" },
+        "evaluationComment": { "type": "string" }
+      },
+      "required": ["id", "studentId", "studentName", "genre", "phone", "email", "pubConsent", "plagiarismRate"]
+    },
+    "EmailLog": {
+      "title": "Email Log",
+      "description": "Log of emails dispatched by the system.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "to": { "type": "string" },
+        "subject": { "type": "string" },
+        "body": { "type": "string" },
+        "sentAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "to", "subject", "body", "sentAt"]
+    }
+  },
+  "firestore": {
+    "/system_settings/{settingsId}": {
+      "schema": "SystemSettings",
+      "description": "System operational phases and deadlines."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "System accounts."
+    },
+    "/submissions/{submissionId}": {
+      "schema": "Submission",
+      "description": "Student work submissions and evaluations."
+    },
+    "/emails_log/{logId}": {
+      "schema": "EmailLog",
+      "description": "Log of virtual system notification emails."
+    }
+  }
+}
